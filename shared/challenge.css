@@ -79,9 +79,9 @@ body.playroom {
   border: 1px solid #d0dbd7;
   background: #fff;
   border-radius: 18px;
-  min-height: 48px;
+  min-height: 56px;
   padding: 10px 16px;
-  font-size: 14px;
+  font-size: 15px;
 }
 .room button[aria-pressed='true'] {
   background: #235f64;
@@ -148,8 +148,8 @@ body.playroom {
   position: absolute;
   right: 10px;
   top: 12px;
-  min-width: 48px;
-  min-height: 48px;
+  min-width: 52px;
+  min-height: 52px;
   border: 0;
   background: #f6f5ef;
   border-radius: 50%;
@@ -203,8 +203,8 @@ body.playroom {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .room nav.toolbar button.pill {
-  padding: 10px 4px;
-  font-size: 12px;
+  padding: 10px 2px;
+  font-size: 15px;
 }
 .room .challenge-panel {
   background: #fff;
@@ -230,7 +230,7 @@ body.playroom {
   flex: 1;
 }
 .room .primary {
-  min-height: 54px;
+  min-height: 60px;
   border: 0;
   border-radius: 17px;
   background: #235f64;
@@ -240,11 +240,16 @@ body.playroom {
   box-shadow: 0 4px 0 #16484c;
 }
 .room .secondary {
-  min-height: 52px;
+  min-height: 56px;
   border: 1px solid #cddbd5;
   border-radius: 16px;
   background: #f2f6f1;
   padding: 10px 16px;
+}
+/* The instruction row's icon-only secondary button (listen) needs a
+   matching minimum width, not just height. */
+.room .instruction .secondary {
+  min-width: 56px;
 }
 .room .actions {
   display: flex;
@@ -271,7 +276,7 @@ body.playroom {
 }
 .room .item small {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
   margin-top: 4px;
 }
 .room .order {
@@ -304,7 +309,7 @@ body.playroom {
   padding: 0;
   aspect-ratio: 1;
   min-width: 0;
-  min-height: 48px;
+  min-height: 56px;
   border: 2px solid #d6e1d8;
   background: #eef5e9;
   border-radius: 12px;
@@ -346,7 +351,7 @@ body.playroom {
 }
 .room .command {
   padding: 10px;
-  min-height: 48px;
+  min-height: 56px;
   border: 1px solid #c8d9cf;
   border-radius: 10px;
   background: #fff;
@@ -472,7 +477,13 @@ body.playroom {
     font-size: 15px;
   }
   .room .challenge-panel {
-    padding: 16px;
+    padding: 10px;
+  }
+  /* Keep 5-column boards (animal-path / robot-code level 3) tappable on
+     narrow phones: slimmer panel padding + grid gap holds cells at
+     ~59px on a 360px-wide screen instead of ~55px. */
+  .room .grid-board {
+    gap: 4px;
   }
   .room .challenge-head {
     padding-left: 55px;

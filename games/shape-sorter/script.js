@@ -81,7 +81,10 @@
     const w = board.clientWidth;
     const h = board.clientHeight;
     const base = Math.min(w / 3.6, h / 6.2);
-    holeSize = Math.max(52, Math.min(130, base));
+    // Floor keeps the draggable pieces (0.86x hole size) at ~65px+ even
+    // on short landscape screens, where h/6.2 alone would shrink them
+    // below a small finger's target size.
+    holeSize = Math.max(76, Math.min(130, base));
     pieceSize = holeSize * 0.86;
   }
 

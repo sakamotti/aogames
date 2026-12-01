@@ -31,7 +31,7 @@
     matchedCount = 0;
 
     currentPairCount = PAIR_COUNTS[adaptive.level];
-    grid.style.gridTemplateColumns = `repeat(${currentPairCount <= 2 ? 2 : currentPairCount === 3 ? 3 : 4}, minmax(60px, 1fr))`;
+    grid.style.gridTemplateColumns = `repeat(${currentPairCount <= 2 ? 2 : currentPairCount === 3 ? 3 : 4}, minmax(64px, 1fr))`;
     grid.style.maxWidth = currentPairCount <= 2 ? '340px' : currentPairCount === 3 ? '470px' : '620px';
     const chosen = shuffle(EMOJI_POOL).slice(0, currentPairCount);
     const deck = shuffle([...chosen, ...chosen]);

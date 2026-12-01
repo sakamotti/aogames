@@ -178,7 +178,7 @@
     ctx.fillRect(0, 0, stage.width, stage.height);
 
     const rr = revealRadius();
-    const emojiSize = Math.round(rr * 0.9);
+    const emojiSize = Math.round(rr * 1.0);
 
     // Hidden animals, drawn normally - the fog painted next hides them
     // everywhere except right under the light.

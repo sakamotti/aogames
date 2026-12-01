@@ -42,7 +42,7 @@
     const w = board.clientWidth;
     const h = board.clientHeight;
     const level = LEVELS[adaptive.level];
-    const size = Math.max(58, Math.min(150, Math.min(w, h) * (level.count <= 3 ? 0.28 : 0.21)));
+    const size = Math.max(64, Math.min(150, Math.min(w, h) * (level.count <= 3 ? 0.28 : 0.21)));
     const pool = POOL.filter((color) => level.names.includes(color.name));
     const chosen = shuffle(pool).slice(0, level.count);
     const placed = [];

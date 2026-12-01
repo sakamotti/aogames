@@ -17,7 +17,7 @@
   }
 
   function spawn() {
-    const r = KidsApp.rand(26, 38);
+    const r = KidsApp.rand(32, 42);
     stars.push({
       x: KidsApp.rand(r, stage.width - r),
       y: -r,
