@@ -18,8 +18,6 @@
     icon.setAttribute('aria-hidden', 'true');
     const title = document.createElement('h3');
     title.textContent = game.title;
-    const desc = document.createElement('p');
-    desc.textContent = game.description;
     const meta = document.createElement('div');
     meta.className = 'meta';
     const badge = document.createElement('span');
@@ -42,7 +40,7 @@
         PlayCatalog.LEVEL_COUNT * PlayCatalog.MAX_MEDALS_PER_LEVEL;
       meta.append(medals);
     }
-    link.append(icon, title, desc, meta);
+    link.append(icon, title, meta);
     const favorite = document.createElement('button');
     favorite.type = 'button';
     favorite.dataset.favorite = game.id;
