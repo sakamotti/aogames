@@ -29,11 +29,17 @@
     const h = area.clientHeight || 300;
     const placed = [];
     const minDist = Math.min(w, h) / (count > 6 ? 4.4 : 3.4);
+    // Keep the picture inside the counting area, including its own size,
+    // so it never sits on top of the number cards in a short landscape.
+    const marginX = Math.max(24, Math.min(w * 0.16, 56));
+    const marginY = Math.max(28, Math.min(h * 0.3, 56));
+    const x1 = Math.max(marginX + 4, w - marginX);
+    const y1 = Math.max(marginY + 4, h - marginY);
     for (let i = 0; i < count; i++) {
       let x, y, tries = 0;
       do {
-        x = KidsApp.rand(w * 0.12, w * 0.88);
-        y = KidsApp.rand(h * 0.12, h * 0.88);
+        x = KidsApp.rand(marginX, x1);
+        y = KidsApp.rand(marginY, y1);
         tries++;
       } while (tries < 50 && placed.some((p) => Math.hypot(p.x - x, p.y - y) < minDist));
       placed.push({ x, y });
@@ -120,6 +126,15 @@
   }
 
   askQuestion();
+  // The mascot image and webfont change the area's height after the first
+  // placement. Put the pictures back inside once that height is real.
+  const reposition = () => {
+    if (!locked) layoutObjects(target, currentEmoji);
+  };
+  requestAnimationFrame(reposition);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reposition);
+  const avatar = document.querySelector('.mascot-avatar');
+  if (avatar && !avatar.complete) avatar.addEventListener('load', reposition);
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     timers.clearTimeout(resizeTimer);

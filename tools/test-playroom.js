@@ -8,6 +8,9 @@ const path = require('node:path');
 const http = require('node:http');
 const { chromium } = require('playwright');
 const root = path.resolve(__dirname, '..');
+const cacheVersion = fs
+  .readFileSync(path.join(root, 'sw.js'), 'utf8')
+  .match(/CACHE_VERSION = '([^']+)'/)[1];
 const ids = [
   'shopping',
   'animal-path',
@@ -240,7 +243,7 @@ const ids = [
           assert.equal(await page.locator('#result').isVisible(), false);
           for (let n = 0; n < task.target; n++)
             await page
-              .getByRole('button', { name: '🍎を ひとつ のせる', exact: true })
+              .getByRole('button', { name: '🍓を ひとつ のせる', exact: true })
               .click();
           await check();
         }
@@ -291,16 +294,16 @@ const ids = [
       await page.goto(origin + '/games/' + id + '/index.html');
       assert.equal(await page.locator('.mute-button').count(), 1);
     }
-    // Cache v41 must support a fresh navigation to every new game offline.
+    // The installed cache must support a fresh navigation to every new game offline.
     await page.goto(origin + '/index.html');
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
     });
     await page.waitForFunction(() => navigator.serviceWorker.controller);
-    await page.waitForFunction(async () => {
-      const c = await caches.open('asobibako-v41');
+    await page.waitForFunction(async (version) => {
+      const c = await caches.open('asobibako-' + version);
       return !!(await c.match(location.origin + '/games/balance/script.js'));
-    });
+    }, cacheVersion);
     await context.setOffline(true);
     for (const id of ids) {
       const response = await page.goto(origin + '/games/' + id + '/index.html');
@@ -339,7 +342,9 @@ const ids = [
     }
     assert.deepEqual(errors, []);
     console.log(
-      'OK: catalog filters, favorites, all 23 entry points, v41 offline, mobile/landscape/tablet/desktop, no browser errors'
+      'OK: catalog filters, favorites, all 23 entry points, ' +
+        cacheVersion +
+        ' offline, mobile/landscape/tablet/desktop, no browser errors'
     );
   } finally {
     if (browser) await browser.close();

@@ -17,7 +17,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: calc(var(--safe-top) + 20px) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
+    padding: calc(var(--safe-top) + var(--chrome-clearance)) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
     gap: 12px;
   }
 
@@ -48,7 +48,7 @@
   }
   .display__arrow.on { color: #ffd23f; text-shadow: 0 0 10px #ffd23f; }
   .display__num {
-    font-family: "Courier New", monospace;
+    font-family: inherit;
     font-size: clamp(34px, 9vw, 48px);
     font-weight: 800;
     color: #ff9f4a;
@@ -106,20 +106,20 @@
     margin-top: 12px;
   }
   .door-btn {
-    width: 64px;
+    width: 72px;
     height: 64px;
+    font-size: 28px;
+    letter-spacing: 2px;
     border-radius: 16px;
     background: var(--white);
     box-shadow: var(--shadow-soft);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
     font-weight: 800;
     color: var(--ink);
   }
-  .door-btn span { font-size: 15px; margin-top: 1px; }
+  .door-btn span { font-size: 28px; letter-spacing: 2px; }
   .door-btn:active { transform: scale(0.92); }
 
   .floor-grid {
@@ -150,6 +150,31 @@
     color: #7a4a00;
     box-shadow: 0 0 0 5px rgba(255, 184, 77, 0.45), var(--shadow-soft);
   }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .elevator-wrap {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .cab { width: min(40vw, 280px); padding: 8px; }
+    .display { margin-bottom: 6px; padding: 6px 10px; }
+    .display__num { font-size: 32px; }
+    .doors { height: 52px; }
+    .door-btn { width: 76px; height: 64px; font-size: 28px; letter-spacing: 0; }
+    .floor-grid {
+      width: min(54vw, 460px);
+      max-width: none;
+      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .floor-btn {
+      aspect-ratio: auto;
+      height: 64px;
+      min-height: 64px;
+      font-size: 20px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -166,8 +191,8 @@
         <div class="doors__leaf doors__leaf--r"></div>
       </div>
       <div class="door-controls">
-        <button class="door-btn" id="btnOpen">開<span>ひらく</span></button>
-        <button class="door-btn" id="btnClose">閉<span>とじる</span></button>
+        <button class="door-btn" id="btnOpen" aria-label="ひらく"><span aria-hidden="true">◁ ▷</span></button>
+        <button class="door-btn" id="btnClose" aria-label="とじる"><span aria-hidden="true">▷ ◁</span></button>
       </div>
     </div>
 

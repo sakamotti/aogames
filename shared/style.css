@@ -10,10 +10,10 @@
 */
 
 :root {
-  --bg-1: #f7f5ed;
-  --bg-2: #edf4ed;
-  --ink: #263e46;
-  --ink-soft: #667b80;
+  --bg-1: #fff6dc;
+  --bg-2: #e7f6ff;
+  --ink: #1e3338;
+  --ink-soft: #3e5960;
   --white: #ffffff;
 
   --pink: #ff6fa5;
@@ -27,7 +27,11 @@
 
   --radius-lg: 32px;
   --radius-md: 22px;
-  --shadow-soft: 0 6px 18px rgba(38, 62, 70, 0.12);
+  --shadow-soft: 0 4px 0 rgba(30, 51, 56, 0.08), 0 10px 18px rgba(30, 51, 56, 0.1);
+  --chrome-size: 64px;
+  --chrome-inset: 10px;
+  /* Puzzle screens start below the home / mute stickers. */
+  --chrome-clearance: calc(var(--chrome-inset) + var(--chrome-size) + 12px);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
@@ -114,32 +118,39 @@ button {
 .break-reminder {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 1100;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(74, 59, 120, 0.28);
+  background: rgba(30, 51, 56, 0.28);
 }
 .break-reminder__panel {
-  width: min(360px, 90vw);
-  padding: 28px 22px;
-  border-radius: var(--radius-lg);
+  width: min(380px, 92vw);
+  padding: 28px 22px 24px;
+  border-radius: 36px;
   background: var(--white);
-  box-shadow: var(--shadow-soft);
+  border: 4px solid #fff3c4;
+  box-shadow: 0 8px 0 #f0d7b0;
   text-align: center;
 }
-.break-reminder__mascot { font-size: 54px; }
-.break-reminder__text { margin: 12px 0 20px; font-size: 22px; }
-.break-reminder__continue {
-  min-height: 58px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--green);
-  color: var(--ink);
-  box-shadow: var(--shadow-soft);
-  font-size: 16px;
+.break-reminder__mascot {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
 }
+.break-reminder__text { margin: 8px 0 18px; font-size: 26px; line-height: 1.35; }
+.break-reminder__continue {
+  min-height: 64px;
+  min-width: 180px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 0 5px 0 #e2a23a;
+  font-size: 20px;
+}
+.break-reminder__continue:active { transform: translateY(3px); box-shadow: 0 2px 0 #e2a23a; }
 
 .stage {
   position: fixed;
@@ -168,25 +179,32 @@ button {
    mid-play. It requires a short hold instead, with a visible fill animation,
    so leaving the game is always a deliberate grown-up-speed action. */
 .home-button {
-  position: absolute;
-  top: calc(var(--safe-top) + 14px);
-  left: calc(var(--safe-left) + 14px);
+  position: fixed;
+  top: calc(var(--safe-top) + var(--chrome-inset));
+  left: calc(var(--safe-left) + var(--chrome-inset));
   z-index: 1000;
-  width: 56px;
-  height: 56px;
-  border: none;
+  width: var(--chrome-size);
+  height: var(--chrome-size);
+  border: 3px solid #1e3338;
   padding: 0;
   font: inherit;
   cursor: pointer;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: var(--shadow-soft);
+  background: var(--yellow);
+  box-shadow: 0 4px 0 #e2a23a;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
+  font-size: 32px;
   overflow: hidden;
+  touch-action: none;
 }
+.home-button:focus-visible,
+.mute-button:focus-visible {
+  outline: 4px solid #0f4c5c;
+  outline-offset: 3px;
+}
+.home-button:active { transform: scale(0.94); }
 
 .home-button__fill {
   position: absolute;
@@ -204,20 +222,22 @@ button {
 
 /* ---------- Mute button ---------- */
 .mute-button {
-  position: absolute;
-  top: calc(var(--safe-top) + 14px);
-  right: calc(var(--safe-right) + 14px);
+  position: fixed;
+  top: calc(var(--safe-top) + var(--chrome-inset));
+  right: calc(var(--safe-right) + var(--chrome-inset));
   z-index: 1000;
-  width: 56px;
-  height: 56px;
+  width: var(--chrome-size);
+  height: var(--chrome-size);
+  border: 3px solid #1e3338;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: var(--shadow-soft);
+  background: #b9ecff;
+  box-shadow: 0 4px 0 #7ec8e8;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 24px;
+  font-size: 30px;
 }
+.mute-button:active { transform: scale(0.94); }
 
 /* ---------- Reusable big round tap button ---------- */
 .tap-button {
@@ -267,11 +287,12 @@ button {
 }
 
 .mascot-avatar {
-  width: 76px;
-  height: 76px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: var(--white);
-  box-shadow: var(--shadow-soft);
+  border: 4px solid #fff;
+  box-shadow: 0 4px 0 #f0d7b0;
   padding: 4px;
   object-fit: contain;
   flex-shrink: 0;
@@ -280,11 +301,11 @@ button {
 .mascot-speech {
   position: relative;
   background: var(--white);
-  border-radius: 20px;
-  padding: 12px 18px;
-  box-shadow: var(--shadow-soft);
-  font-size: clamp(15px, 3.4vw, 19px);
-  line-height: 1.4;
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: 0 4px 0 #f0d7b0;
+  font-size: clamp(18px, 4.2vw, 24px);
+  line-height: 1.35;
 }
 
 .mascot-speech::before {
@@ -304,9 +325,9 @@ button {
    badge pops in, and the other choices dim so the right one is obvious. */
 .choice-correct {
   position: relative;
-  background: linear-gradient(160deg, #7be7b8, var(--green)) !important;
-  color: #fff !important;
-  box-shadow: 0 0 0 5px rgba(6, 214, 160, 0.45), var(--shadow-soft) !important;
+  background: #d8ffe8 !important;
+  color: #1e3338 !important;
+  box-shadow: 0 0 0 5px #0f5132, var(--shadow-soft) !important;
   animation: choice-correct-pop 550ms ease-out;
   z-index: 2;
 }
@@ -315,7 +336,7 @@ button {
   position: absolute;
   inset: -10px;
   border-radius: inherit;
-  border: 5px solid var(--green);
+  border: 5px solid #0f5132;
   opacity: 0.85;
   animation: choice-correct-ring 700ms ease-out;
   pointer-events: none;
@@ -328,7 +349,7 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--green);
+  background: #0f5132;
   color: #fff;
   font-size: 24px;
   line-height: 42px;
@@ -367,6 +388,22 @@ button {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-8px); }
   75% { transform: translateX(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-height: 500px) {
+  .mascot-avatar { width: 56px; height: 56px; }
+  .mascot-speech { font-size: 16px; padding: 8px 12px; }
 }
 
 .visually-hidden {

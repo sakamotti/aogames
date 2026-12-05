@@ -40,8 +40,16 @@
     function stars() {
       const count = PlayCatalog.read().stars?.[id + ':' + level] || 0;
       const max = PlayCatalog.MAX_MEDALS_PER_LEVEL;
-      $('progress').textContent =
-        'この むずかしさの メダル ' + '★'.repeat(count) + '☆'.repeat(max - count);
+      const el = $('progress');
+      el.replaceChildren();
+      el.setAttribute('aria-label', 'この むずかしさの メダル ' + count);
+      for (let i = 0; i < max; i++) {
+        const star = document.createElement('span');
+        star.className = i < count ? 'on' : '';
+        star.textContent = '★';
+        star.setAttribute('aria-hidden', 'true');
+        el.append(star);
+      }
     }
     function win(text = 'できたね！ よく かんがえたね！') {
       if (solved) return;

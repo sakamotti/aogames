@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f7f5ed" />
+    <meta name="theme-color" content="#ffe9a8" />
     <meta
       name="description"
       content="2〜6歳の成長に合わせて選べる23の遊び。考える・暮らす・自由に遊ぶ、オフライン対応のあそびばこ。"
@@ -20,32 +20,54 @@
   </head>
   <body class="playroom">
     <main class="room">
-      <header class="topline">
-        <h1>あそびばこ</h1>
+      <header class="topline welcome">
+        <div class="mascot-parade">
+          <img src="icons/characters/kuma.png" width="104" height="104" alt="くまた" />
+          <img src="icons/characters/neko.png" width="104" height="104" alt="みけ" />
+          <img src="icons/characters/usagi.png" width="104" height="104" alt="ぴょん" />
+        </div>
+        <div class="welcome-copy">
+          <h1>あそびばこ</h1>
+          <p class="welcome-ask">どれで あそぶ？</p>
+        </div>
       </header>
-      <nav class="filters" aria-label="ねんれいの めやす">
-        <button class="pill" data-age="all" aria-pressed="true">
-          🌼 みんな</button
-        ><button class="pill" data-age="little" aria-pressed="false">
-          🐣 2〜3さい</button
-        ><button class="pill" data-age="older" aria-pressed="false">
-          🚀 4〜6さい
+      <nav class="filters filters-age" aria-label="ねんれいの めやす">
+        <button class="pill" type="button" data-age="all" aria-pressed="true">
+          <span class="pill-icon" aria-hidden="true">🌼</span>
+          <span class="pill-label">みんな</span>
+        </button>
+        <button class="pill" type="button" data-age="little" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🐣</span>
+          <span class="pill-label">ちいさい</span>
+        </button>
+        <button class="pill" type="button" data-age="older" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🚀</span>
+          <span class="pill-label">おおきい</span>
         </button>
       </nav>
-      <nav class="filters" aria-label="あそびの しゅるい">
-        <button class="pill" data-category="all" aria-pressed="true">
-          すべて</button
-        ><button class="pill" data-category="think" aria-pressed="false">
-          🧩 ひらめき</button
-        ><button class="pill" data-category="life" aria-pressed="false">
-          🛒 くらし</button
-        ><button class="pill" data-category="free" aria-pressed="false">
-          🎨 じゆうあそび</button
-        ><button class="pill" data-category="favorites" aria-pressed="false">
-          ♥ おきにいり
+      <nav class="filters filters-rooms" aria-label="あそびの しゅるい">
+        <button class="pill" type="button" data-category="all" aria-pressed="true">
+          <span class="pill-icon" aria-hidden="true">🌈</span>
+          <span class="pill-label">すべて</span>
+        </button>
+        <button class="pill" type="button" data-category="think" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🧩</span>
+          <span class="pill-label">ひらめき</span>
+        </button>
+        <button class="pill" type="button" data-category="life" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🛒</span>
+          <span class="pill-label">くらし</span>
+        </button>
+        <button class="pill" type="button" data-category="free" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🎨</span>
+          <span class="pill-label">じゆうあそび</span>
+        </button>
+        <button class="pill" type="button" data-category="favorites" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">♥</span>
+          <span class="pill-label">おきにいり</span>
         </button>
       </nav>
-      <p id="filterStatus" class="muted" role="status"></p>
+      <p id="filterStatus" class="count-line" role="status"></p>
       <div id="catalog"></div>
       <noscript
         ><ul>
