@@ -12,16 +12,17 @@
   body { background: #fffaf0; }
   .play-canvas { background: transparent; }
   .clear-button {
-    position: absolute;
-    right: calc(var(--safe-right) + 14px);
+    position: fixed;
+    right: calc(var(--safe-right) + var(--chrome-inset));
     bottom: calc(var(--safe-bottom) + var(--safe-bottom-gap));
     z-index: 1000;
-    width: 60px;
-    height: 60px;
+    width: var(--chrome-size);
+    height: var(--chrome-size);
     border-radius: 50%;
-    background: rgba(255,255,255,0.9);
-    box-shadow: var(--shadow-soft);
-    font-size: 26px;
+    border: 3px solid #fff;
+    background: #fff;
+    box-shadow: 0 4px 0 #f3a8c4;
+    font-size: 30px;
     display: flex;
     align-items: center;
     justify-content: center;

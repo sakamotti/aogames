@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f7f5ed" />
+    <meta name="theme-color" content="#ffe9a8" />
     <title>どうぶつ探偵 | あそびばこ</title>
     <link rel="icon" href="../../icons/favicon-32.png" />
     <link rel="stylesheet" href="../../shared/style.css" />
@@ -15,17 +15,22 @@
   <body class="playroom">
     <main class="room">
       <header class="challenge-head">
-        <p class="room-brand">あそびばこ / かんがえる あそび</p>
+        <p class="room-brand">あそびばこ</p>
         <h1 id="gameTitle">どうぶつ探偵</h1>
-        <p class="muted">じぶんの ペースで、なんどでも。</p>
+        <p class="kid-line">なんどでも できるよ</p>
       </header>
       <nav class="toolbar" aria-label="むずかしさ">
         <button class="pill" data-level="1" aria-pressed="true">
-          🌱 はじめて</button
-        ><button class="pill" data-level="2" aria-pressed="false">
-          🌿 なれてきた</button
-        ><button class="pill" data-level="3" aria-pressed="false">
-          🌳 チャレンジ
+          <span class="pill-icon" aria-hidden="true">🌱</span>
+          <span class="pill-label">はじめて</span>
+        </button>
+        <button class="pill" data-level="2" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🌿</span>
+          <span class="pill-label">なれてきた</span>
+        </button>
+        <button class="pill" data-level="3" aria-pressed="false">
+          <span class="pill-icon" aria-hidden="true">🌳</span>
+          <span class="pill-label">チャレンジ</span>
         </button>
       </nav>
       <p id="progress" class="progress-text"></p>
@@ -47,9 +52,7 @@
       <div class="actions">
         <button id="reset" class="secondary">↻ あたらしい もんだい</button>
       </div>
-      <p class="muted">
-        保護者の方へ：難易度はいつでも選び直せます。メダルはこの端末に保存されます。
-      </p>
+      <p class="parent-note">保護者の方へ：難易度はいつでも選び直せます。メダルはこの端末に保存されます。</p>
     </main>
     <script src="../../shared/app.js"></script>
     <script src="../../shared/catalog.js"></script>

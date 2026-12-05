@@ -14,9 +14,10 @@
 
   .night-progress {
     position: absolute;
-    top: calc(var(--safe-top) + 14px);
+    top: calc(var(--safe-top) + var(--chrome-inset));
     left: 50%;
     transform: translateX(-50%);
+    max-width: calc(100% - (var(--chrome-size) + var(--chrome-inset) + 12px) * 2);
     background: rgba(255,255,255,0.15);
     color: #fff;
     border-radius: 999px;

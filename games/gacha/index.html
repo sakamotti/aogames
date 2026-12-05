@@ -18,17 +18,17 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
+    padding: calc(var(--safe-top) + var(--chrome-clearance)) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
     gap: 2px;
   }
 
   .collection-row {
     flex-shrink: 0;
     display: flex;
-    gap: 5px;
+    gap: 8px;
     flex-wrap: wrap;
     justify-content: center;
-    max-width: 420px;
+    max-width: 640px;
     background: rgba(255,255,255,0.7);
     border-radius: 28px;
     padding: 5px 9px;
@@ -36,8 +36,8 @@
     margin-bottom: 4px;
   }
   .collection-row__slot {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
     padding: 0;
     border-radius: 50%;
     background: var(--white);
@@ -57,7 +57,7 @@
 
   .machine {
     position: relative;
-    width: min(78vw, 320px);
+    width: min(68vw, 280px);
     aspect-ratio: 1 / 1.2;
     flex-shrink: 0;
   }
@@ -125,7 +125,10 @@
     left: 50%;
     transform: translateX(-50%);
     font-size: 14px;
-    color: #fff;
+    color: #1e3338;
+    background: #fff;
+    padding: 2px 8px;
+    border-radius: 8px;
     letter-spacing: 2px;
     text-shadow: 0 2px 4px rgba(107, 16, 53, 0.5);
   }
@@ -159,6 +162,8 @@
     right: -9%;
     top: 58%;
     width: 28%;
+    min-width: 64px;
+    min-height: 64px;
     aspect-ratio: 1/1;
     border-radius: 50%;
     background: var(--white);
@@ -398,11 +403,34 @@
   .prize-name__new {
     font-size: 16px;
     font-weight: 800;
-    color: var(--pink);
+    color: #9d174d;
     opacity: 0;
   }
   .prize-name.new .prize-name__new {
     animation: choice-badge-pop 500ms ease-out 550ms both;
+  }
+  @media (max-height: 740px) {
+    .machine { width: min(56vw, 230px); }
+    .coin-zone { height: 84px; }
+    .tray { height: 78px; }
+  }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .gacha-wrap {
+      padding: calc(var(--safe-top) + var(--chrome-clearance)) 12px calc(var(--safe-bottom) + 8px);
+      justify-content: flex-start;
+      gap: 0;
+    }
+    .collection-row {
+      max-width: 100%;
+      margin-bottom: 2px;
+      padding: 3px 8px;
+    }
+    .machine { width: min(32vh, 180px); }
+    .coin-zone { height: 56px; }
+    .coin-tray { width: 64px; height: 64px; }
+    .coin-hint { display: none; }
+    .tray { height: 28px; margin-top: 0; }
+    .prize-label { display: none; }
   }
 </style>
 </head>

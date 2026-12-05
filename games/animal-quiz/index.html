@@ -16,18 +16,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: calc(var(--safe-top) + 70px) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
+    padding: calc(var(--safe-top) + var(--chrome-clearance)) 16px calc(var(--safe-bottom) + var(--safe-bottom-gap));
   }
   .mascot-row { margin-bottom: 10px; max-width: 92vw; }
   .repeat-sound {
-    width: 58px;
-    height: 58px;
-    flex: 0 0 58px;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
     margin-bottom: 12px;
     border-radius: 50%;
-    background: var(--yellow);
-    box-shadow: var(--shadow-soft);
-    font-size: 28px;
+    border: 3px solid #fff;
+    background: #b9ecff;
+    box-shadow: 0 4px 0 #7ec8e8;
+    font-size: 30px;
   }
   .options {
     display: grid;
@@ -48,6 +49,19 @@
     transition: transform 0.1s ease-out;
   }
   .option-card:active { transform: scale(0.94); }
+  @media (max-height: 520px) {
+    .quiz-wrap { padding-bottom: 12px; }
+    .mascot-row { margin-bottom: 4px; }
+    .repeat-sound { width: 64px; height: 64px; flex-basis: 64px; margin-bottom: 4px; }
+    .options {
+      min-height: 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr);
+      align-content: stretch;
+    }
+    .option-card { min-height: 0; }
+    .option-card__img { width: min(18vw, 24vh); height: min(18vw, 24vh); max-height: 100%; }
+  }
   .option-card__img {
     width: min(17vw, 20vh);
     height: min(17vw, 20vh);

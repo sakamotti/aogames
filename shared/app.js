@@ -1245,7 +1245,7 @@
         overlay.setAttribute('aria-label', '休憩のお知らせ');
         overlay.innerHTML =
           '<div class="break-reminder__panel">' +
-            '<div class="break-reminder__mascot">🌿</div>' +
+            '<img class="break-reminder__mascot" src="' + CHARACTERS[0].img + '" alt="くまた">' +
             '<div class="break-reminder__text">すこし めを やすめよう</div>' +
             '<button class="break-reminder__continue" type="button">もうすこし あそぶ</button>' +
           '</div>';

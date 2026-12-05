@@ -6,10 +6,47 @@
   let age = 'all',
     category = 'all';
   const host = document.getElementById('catalog');
+  function medalRow(game, data) {
+    const row = document.createElement('div');
+    row.className = 'medals';
+    const levels = Array.from(
+      { length: PlayCatalog.LEVEL_COUNT },
+      (_, i) => i + 1
+    );
+    const got = levels.reduce(
+      (n, l) => n + (data.stars?.[game.id + ':' + l] || 0),
+      0
+    );
+    const total = PlayCatalog.LEVEL_COUNT * PlayCatalog.MAX_MEDALS_PER_LEVEL;
+    row.setAttribute('aria-label', 'メダル ' + got + ' / ' + total);
+    for (let i = 0; i < total; i++) {
+      const star = document.createElement('span');
+      if (i < got) star.className = 'on';
+      star.textContent = '★';
+      star.setAttribute('aria-hidden', 'true');
+      row.append(star);
+    }
+    return row;
+  }
   function card(game, data) {
     const favorites = data.favorites || [];
     const article = document.createElement('article');
-    article.className = 'game-card';
+    article.className =
+      'game-card cat-' + game.category + (game.isNew ? ' is-new' : '');
+    const top = document.createElement('div');
+    top.className = 'card-top';
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    if (game.isNew) {
+      badge.textContent = '✨';
+      badge.setAttribute('aria-label', 'あたらしい');
+    } else if (game.age <= 3) {
+      badge.textContent = '🐣';
+      badge.setAttribute('aria-label', game.age + 'さいから');
+    } else {
+      badge.textContent = '🚀';
+      badge.setAttribute('aria-label', game.age + 'さいから');
+    }
     const link = document.createElement('a');
     link.href = 'games/' + game.id + '/index.html';
     const icon = document.createElement('span');
@@ -18,29 +55,8 @@
     icon.setAttribute('aria-hidden', 'true');
     const title = document.createElement('h3');
     title.textContent = game.title;
-    const meta = document.createElement('div');
-    meta.className = 'meta';
-    const badge = document.createElement('span');
-    badge.className = 'badge';
-    badge.textContent = game.isNew ? 'NEW · 3だんかい' : game.age + 'さい〜';
-    meta.append(badge);
-    if (game.isNew) {
-      const medals = document.createElement('span');
-      const levels = Array.from(
-        { length: PlayCatalog.LEVEL_COUNT },
-        (_, i) => i + 1
-      );
-      medals.textContent =
-        '★ ' +
-        levels.reduce(
-          (n, l) => n + (data.stars?.[game.id + ':' + l] || 0),
-          0
-        ) +
-        '/' +
-        PlayCatalog.LEVEL_COUNT * PlayCatalog.MAX_MEDALS_PER_LEVEL;
-      meta.append(medals);
-    }
-    link.append(icon, title, meta);
+    link.append(icon, title);
+    if (game.isNew) link.append(medalRow(game, data));
     const favorite = document.createElement('button');
     favorite.type = 'button';
     favorite.dataset.favorite = game.id;
@@ -77,14 +93,16 @@
           b.setAttribute('aria-pressed', String(isFavorite));
         });
     });
-    article.append(link, favorite);
+    top.append(badge, favorite);
+    article.append(top, link);
     return article;
   }
-  function section(title, list, data) {
+  function section(title, list, data, room) {
     if (!list.length) return;
     const s = document.createElement('section'),
       h = document.createElement('h2'),
       grid = document.createElement('div');
+    if (room) s.dataset.room = room;
     h.className = 'section-title';
     h.textContent = title;
     grid.className = 'cards';
@@ -123,16 +141,18 @@
       );
     if (age === 'all' && category === 'all') {
       section(
-        'もういちど あそぶ',
+        '🔁 もういちど あそぶ',
         (data.recent || [])
           .map((id) => games.find((g) => g.id === id))
           .filter(Boolean),
-        data
+        data,
+        'recent'
       );
       section(
-        'あたらしい ひらめき',
+        '✨ あたらしい ひらめき',
         visible.filter((g) => g.isNew),
-        data
+        data,
+        'new'
       );
     }
     const normal =
@@ -147,16 +167,23 @@
       section(
         title,
         normal.filter((g) => g.category === key),
-        data
+        data,
+        key
       )
     );
     if (!visible.length) {
       const p = document.createElement('p');
       p.className = 'empty';
-      p.textContent =
+      const img = document.createElement('img');
+      img.className = 'empty-mascot';
+      img.src = 'icons/characters/neko.png';
+      img.alt = 'みけ';
+      const span = document.createElement('span');
+      span.textContent =
         category === 'favorites'
           ? '♡ すきな あそびの ハートを おしてね。'
           : 'この くみあわせの あそびは まだ ないよ。「すべて」から えらんでね。';
+      p.append(img, span);
       host.append(p);
     }
   }

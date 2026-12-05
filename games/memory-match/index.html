@@ -16,7 +16,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--safe-top) + 66px) 3vw calc(var(--safe-bottom) + var(--safe-bottom-gap));
+    padding: calc(var(--safe-top) + var(--chrome-clearance)) 3vw calc(var(--safe-bottom) + var(--safe-bottom-gap));
   }
   .memory-grid {
     display: grid;
@@ -53,7 +53,7 @@
     box-shadow: var(--shadow-soft);
     font-size: min(9vw, 9vh);
   }
-  .card-front { background: linear-gradient(160deg, var(--purple), var(--blue)); color: rgba(255,255,255,0.75); font-size: min(6vw, 6vh); }
+  .card-front { background: linear-gradient(160deg, #5b21b6, #1e3a8a); color: #fff; font-size: min(6vw, 6vh); }
   .card-back { background: var(--white); transform: rotateY(180deg); }
 </style>
 </head>

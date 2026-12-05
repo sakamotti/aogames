@@ -12,32 +12,36 @@
   body { background: linear-gradient(160deg, #fff8f0, #f0f6ff); }
   .board {
     position: absolute;
-    top: calc(var(--safe-top) + 78px);
+    top: calc(var(--safe-top) + var(--chrome-clearance));
     left: var(--safe-left);
     right: var(--safe-right);
     bottom: calc(var(--safe-bottom) + var(--safe-bottom-gap));
   }
   .prompt {
     position: absolute;
-    top: calc(var(--safe-top) + 12px);
+    top: calc(var(--safe-top) + var(--chrome-inset));
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255,255,255,0.9);
+    max-width: calc(100% - (var(--chrome-size) + var(--chrome-inset) + 8px) * 2);
+    min-height: 64px;
+    background: #fff;
+    border: 3px solid #fff;
     border-radius: 999px;
-    padding: 10px 22px;
-    box-shadow: var(--shadow-soft);
+    padding: 8px 16px;
+    box-shadow: 0 4px 0 #f0d7b0;
     font-size: 18px;
     z-index: 5;
   }
   .prompt__swatch {
-    width: 30px;
-    height: 30px;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
     border-radius: 50%;
     border: 3px solid #fff;
-    box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+    box-shadow: 0 0 0 3px rgba(30, 51, 56, 0.18);
   }
   .blob {
     position: absolute;

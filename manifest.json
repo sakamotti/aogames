@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f7f5ed",
-  "theme_color": "#f7f5ed",
+  "background_color": "#fff6dc",
+  "theme_color": "#ffe9a8",
   "categories": [
     "kids",
     "education",

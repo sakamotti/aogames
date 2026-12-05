@@ -12,7 +12,7 @@
   body { background: linear-gradient(160deg, #eafaf5, #eef3ff); }
   .board {
     position: absolute;
-    top: var(--safe-top);
+    top: calc(var(--safe-top) + var(--chrome-clearance));
     left: var(--safe-left);
     right: var(--safe-right);
     bottom: calc(var(--safe-bottom) + var(--safe-bottom-gap));
