@@ -706,3 +706,270 @@ body.playroom::before {
     transition: none !important;
   }
 }
+
+/* ---------- One-screen fit mode (the six thinking-game screens) ----------
+   Game screens must fit a phone portrait viewport with NO scrolling
+   (the home catalog keeps the scrolling toy-shelf layout above - it is
+   a list, not a play screen). The room becomes a 100dvh flex column,
+   the header/toolbar/progress shrink to compact rows, the panel takes
+   whatever height is left, and each board lays its pieces out inside
+   that budget: boards scale with dvh and tap targets stay >= 48px. */
+body.playroom.fit-screen {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;
+}
+body.playroom.fit-screen .room {
+  height: 100dvh;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 40px) 12px
+    calc(env(safe-area-inset-bottom) + 8px);
+}
+/* The floating home/mute buttons (64px) sit in the top corners; the
+   header band is tall enough to clear them and the title is centred
+   between them. Brand line and kid line are decorative - hidden so the
+   play area gets the height. */
+.fit-screen .room-brand,
+.fit-screen .kid-line,
+.fit-screen .parent-note {
+  display: none;
+}
+.fit-screen .room .challenge-head {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 70px;
+}
+.fit-screen .room .challenge-head h1 {
+  font-size: 24px;
+  margin: 0;
+  line-height: 1.25;
+}
+.fit-screen .room nav.toolbar {
+  margin: 4px 0 0;
+  gap: 8px;
+}
+.fit-screen .room nav.toolbar button.pill {
+  flex-direction: row;
+  min-height: 52px;
+  min-width: 0;
+  padding: 6px 4px;
+  gap: 6px;
+  border-radius: 16px;
+}
+.fit-screen .room button.pill .pill-icon {
+  font-size: 24px;
+}
+.fit-screen .room button.pill .pill-label {
+  font-size: 14px;
+}
+.fit-screen .progress-text {
+  margin: 2px 0 0;
+  font-size: 20px;
+  letter-spacing: 3px;
+  line-height: 1.1;
+}
+.fit-screen .room .challenge-panel {
+  flex: 1;
+  min-height: 0;
+  margin: 6px 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.fit-screen .instruction {
+  gap: 8px;
+}
+.fit-screen .instruction img {
+  width: 48px;
+  height: 48px;
+}
+.fit-screen .room #prompt {
+  font-size: 16px;
+}
+.fit-screen .instruction .secondary {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  font-size: 22px;
+}
+.fit-screen #board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 6px;
+  margin-top: 6px;
+}
+.fit-screen #board .muted {
+  font-size: 13px;
+  margin: 0;
+}
+/* The result card floats over the board instead of pushing it down, so
+   showing it never changes the layout height. */
+.fit-screen .room .feedback {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin-top: 0;
+  padding: 12px;
+  z-index: 5;
+}
+.fit-screen .room .feedback p {
+  font-size: 18px;
+  margin: 2px 0 8px;
+}
+.fit-screen .room .actions {
+  margin-top: 6px;
+  gap: 8px;
+}
+.fit-screen .room .primary {
+  min-height: 56px;
+  padding: 10px 18px;
+  font-size: 18px;
+}
+.fit-screen .room .secondary {
+  min-height: 52px;
+  min-width: 52px;
+  padding: 8px 14px;
+  font-size: 16px;
+}
+.fit-screen .room > .actions {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+/* Board pieces, sized to the height budget. */
+.fit-screen .room .items {
+  margin: 4px 0;
+  gap: 8px;
+}
+.fit-screen .room .item {
+  min-width: 68px;
+  min-height: 68px;
+  padding: 6px;
+  font-size: 28px;
+  border-radius: 18px;
+}
+.fit-screen .room .item small {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.fit-screen .room .order {
+  min-height: 0;
+  padding: 10px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.fit-screen .room .basket {
+  min-height: 0;
+  padding: 10px;
+  margin-top: 4px;
+  font-size: 15px;
+}
+.fit-screen .room .grid-board {
+  width: min(100%, 420px, 40dvh);
+  margin: 4px auto;
+  gap: 4px;
+  flex-shrink: 1;
+}
+.fit-screen .room .cell {
+  min-height: 0;
+  font-size: 24px;
+  border-radius: 12px;
+}
+.fit-screen .room .cell .marker {
+  font-size: 18px;
+}
+/* robot-code's grid is display-only (taps land on the command buttons)
+   and its board must also fit the queue and two control rows, so it
+   gets a smaller height budget than animal-path's tappable grid. */
+.fit-screen .room .grid-board:has(+ .commands) {
+  width: min(100%, 300px, 24dvh);
+}
+/* robot-code's key duplicates its own labelled command buttons; hiding
+   it buys back a full row of height. (balance's key is followed by the
+   scale, not a grid, so it stays.) */
+.fit-screen .room #board > .key:has(+ .grid-board) {
+  display: none;
+}
+.fit-screen .room .commands {
+  min-height: 0;
+  margin: 4px 0;
+  padding: 8px;
+  gap: 6px;
+  /* A very long command queue scrolls inside its own tray only; the
+     screen itself never scrolls. */
+  max-height: 128px;
+  overflow-y: auto;
+}
+.fit-screen .room .command {
+  min-height: 52px;
+  min-width: 52px;
+  padding: 6px 8px;
+  font-size: 20px;
+}
+.fit-screen .room .key {
+  padding: 9px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.fit-screen .room .lunch {
+  margin: 4px auto;
+  padding: 8px;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+}
+.fit-screen .room .lunch .slot {
+  min-height: 54px;
+  font-size: 28px;
+  border-radius: 12px;
+}
+/* bento's sample lunchbox slots are plain spans (not tap targets), so
+   they may shrink further than the real buttons. */
+.fit-screen .room .lunch span.slot {
+  min-height: 40px;
+  font-size: 24px;
+}
+.fit-screen .room .hint-list {
+  gap: 6px;
+  margin: 0;
+}
+.fit-screen .room .hint-list li {
+  padding: 9px 12px;
+  font-size: 16px;
+  min-height: 0;
+}
+.fit-screen .room .scale {
+  margin: 6px auto 2px;
+  padding-bottom: 24px;
+}
+.fit-screen .room .pan {
+  min-height: 68px;
+  padding: 10px;
+  font-size: 22px;
+}
+@media (max-height: 680px) {
+  .fit-screen .room .challenge-panel {
+    padding: 10px;
+  }
+  .fit-screen .room .item {
+    min-height: 62px;
+    min-width: 62px;
+  }
+  .fit-screen .room .lunch .slot {
+    min-height: 50px;
+  }
+  .fit-screen .room .pan {
+    min-height: 60px;
+  }
+}

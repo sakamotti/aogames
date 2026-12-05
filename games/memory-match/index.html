@@ -22,8 +22,9 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(64px, 1fr));
     gap: 2.6vmin;
-    width: 100%;
-    max-width: 620px;
+    /* Also capped by viewport height (the grid is at most square), so a
+       short/wide screen can never push cards off the top or bottom. */
+    width: min(100%, 620px, calc(100dvh - 170px));
     max-height: 100%;
     perspective: 1200px;
   }

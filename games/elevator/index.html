@@ -59,7 +59,7 @@
 
   .doors {
     position: relative;
-    height: min(30vh, 190px);
+    height: min(20vh, 150px);
     border-radius: var(--radius-md);
     overflow: hidden;
     background: linear-gradient(160deg, #fff3d6, #ffe0ec);
@@ -125,14 +125,19 @@
   .floor-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    /* 13 floors = 4 rows; the rows share the leftover height evenly so
+       the panel always fits one screen instead of being sized by width. */
+    grid-template-rows: repeat(4, minmax(0, 1fr));
     gap: 3vw;
     width: 100%;
     max-width: 420px;
     flex: 1;
-    align-content: center;
+    min-height: 0;
+    align-content: stretch;
   }
   .floor-btn {
-    aspect-ratio: 1 / 0.95;
+    height: 100%;
+    min-height: 48px;
     border-radius: var(--radius-md);
     background: var(--white);
     box-shadow: var(--shadow-soft);
@@ -167,6 +172,7 @@
       max-width: none;
       gap: 8px;
       grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: none;
     }
     .floor-btn {
       aspect-ratio: auto;

@@ -409,7 +409,10 @@
   .prize-name.new .prize-name__new {
     animation: choice-badge-pop 500ms ease-out 550ms both;
   }
-  @media (max-height: 740px) {
+  /* Widened from 740px: with the taller chrome-clearance padding and a
+     two-row collection on narrow phones, the compact sizes are needed
+     up to ~860px viewport height to stay in one screen. */
+  @media (max-height: 860px) {
     .machine { width: min(56vw, 230px); }
     .coin-zone { height: 84px; }
     .tray { height: 78px; }
